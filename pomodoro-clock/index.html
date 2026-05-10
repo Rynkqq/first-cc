@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟 - Pomodoro Clock</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <h1 class="app-title">番茄钟</h1>
+      <button id="themeToggle" class="icon-button" title="切换主题">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <main class="main-content">
+      <div class="timer-section">
+        <div class="mode-tabs">
+          <button class="tab-btn active" data-mode="work">专注</button>
+          <button class="tab-btn" data-mode="break">短休息</button>
+          <button class="tab-btn" data-mode="longBreak">长休息</button>
+        </div>
+
+        <div class="timer-display">
+          <div class="time" id="timerTime">25:00</div>
+          <div class="mode-label" id="modeLabel">专注模式</div>
+        </div>
+
+        <div class="timer-controls">
+          <button id="startBtn" class="btn primary-btn">开始</button>
+          <button id="pauseBtn" class="btn secondary-btn" style="display: none;">暂停</button>
+          <button id="resetBtn" class="btn secondary-btn">重置</button>
+        </div>
+
+        <div class="pomodoro-counter">
+          <span id="completedCount">0</span> 个番茄
+        </div>
+      </div>
+
+      <div class="tasks-section">
+        <h2 class="section-title">当前任务</h2>
+        <div class="task-input">
+          <input type="text" id="taskInput" placeholder="输入任务名称..." maxlength="100">
+          <button id="addTaskBtn" class="btn add-btn">添加</button>
+        </div>
+        <ul class="task-list" id="taskList"></ul>
+      </div>
+
+      <div class="stats-section">
+        <h2 class="section-title">今日统计</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="todayPomodoros">0</div>
+            <div class="stat-label">完成番茄</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="todayTime">0</div>
+            <div class="stat-label">专注时长(分钟)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="todayTasks">0</div>
+            <div class="stat-label">完成任务</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="weekly-section">
+        <h2 class="section-title">本周统计</h2>
+        <div class="weekly-chart" id="weeklyChart"></div>
+      </div>
+
+      <div class="history-section">
+        <h2 class="section-title">完成记录</h2>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </main>
+
+    <div id="settingsModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>设置</h3>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="setting-item">
+            <label>专注时长 (分钟)</label>
+            <input type="number" id="workDuration" min="1" max="120" value="25">
+          </div>
+          <div class="setting-item">
+            <label>短休息时长 (分钟)</label>
+            <input type="number" id="breakDuration" min="1" max="30" value="5">
+          </div>
+          <div class="setting-item">
+            <label>长休息时长 (分钟)</label>
+            <input type="number" id="longBreakDuration" min="1" max="60" value="15">
+          </div>
+          <div class="setting-item checkbox-item">
+            <input type="checkbox" id="autoStartBreak">
+            <label>自动开始休息</label>
+          </div>
+          <div class="setting-item checkbox-item">
+            <input type="checkbox" id="autoStartWork">
+            <label>自动开始下一个番茄</label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn secondary-btn cancel-settings">取消</button>
+          <button class="btn primary-btn save-settings">保存</button>
+        </div>
+      </div>
+    </div>
+
+    <button id="settingsBtn" class="fab-button" title="设置">⚙️</button>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
